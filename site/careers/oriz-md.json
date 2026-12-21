@@ -1,0 +1,14 @@
+{
+  "topic": "careers",
+  "name": "Careers",
+  "summary": "Salary and CTC, job search, offers, workplace rights and growth.",
+  "linkForm": "/blog/{slug}/",
+  "alerts": {
+    "NOTE": "info",
+    "TIP": "tip",
+    "WARNING": "warning"
+  },
+  "aliases": {
+    "note": "info"
+  }
+}

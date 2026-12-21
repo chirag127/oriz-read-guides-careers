@@ -1,0 +1,14 @@
+{
+  "topic": "business",
+  "name": "Business",
+  "summary": "GST for sellers, setup and compliance, selling online and creators.",
+  "linkForm": "/blog/{slug}/",
+  "alerts": {
+    "NOTE": "info",
+    "TIP": "tip",
+    "WARNING": "warning"
+  },
+  "notAdvice": {
+    "true": "<NotAdvice />"
+  }
+}
