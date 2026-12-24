@@ -2,7 +2,7 @@
 okf_version: "0.3"
 title: Oriz careers blog knowledge
 description: Content layout, migration state, editorial decisions and the site build for the careers hub at oriz.in/blog/careers/.
-license: "AGPL-3.0-or-later"
+license: "MIT"
 ---
 
 # Oriz careers blog knowledge

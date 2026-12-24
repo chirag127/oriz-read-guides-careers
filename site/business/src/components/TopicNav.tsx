@@ -19,12 +19,12 @@ interface TopicNavProps {
   hubs: string;
 }
 
-const linkClass = 'h-auto w-full justify-start py-1.5 text-left whitespace-normal';
+const linkClass = 'h-auto min-h-9 w-full min-w-0 justify-start rounded-none py-2 text-left whitespace-normal break-words';
 
 function NavLink({ href, current, children }: { href: string; current: string; children: string }) {
   const active = current === href;
   return (
-    <Button asChild variant={active ? 'default' : 'ghost'} size="sm" className={linkClass}>
+    <Button asChild variant="ghost" size="sm" className={`${linkClass}${active ? ' bg-muted font-medium text-foreground' : ''}`}>
       <a href={href} aria-current={active ? 'page' : undefined}>
         {children}
       </a>
@@ -43,7 +43,7 @@ export function TopicNav({ groups, current, home, glossary, hubs }: TopicNavProp
       <Accordion type="multiple" defaultValue={open}>
         {groups.map((group) => (
           <AccordionItem key={group.href} value={group.href}>
-            <AccordionTrigger className="px-2 py-2">{group.title}</AccordionTrigger>
+            <AccordionTrigger className="min-w-0 rounded-none px-2 py-2 text-left break-words">{group.title}</AccordionTrigger>
             <AccordionContent className="ml-2 grid gap-0.5 border-l pl-2">
               <NavLink href={group.href} current={current}>{`All ${group.title} guides`}</NavLink>
               {group.subs.map((sub) => (
@@ -69,7 +69,7 @@ export function TopicNav({ groups, current, home, glossary, hubs }: TopicNavProp
 /** Phone version: the same tree behind one accordion row. */
 export function BrowseTopics(props: TopicNavProps) {
   return (
-    <Accordion type="single" collapsible className="no-print mb-4 rounded-lg border bg-card px-3 lg:hidden">
+    <Accordion type="single" collapsible className="no-print mb-4 min-w-0 rounded-lg border bg-card px-3 lg:hidden">
       <AccordionItem value="topics">
         <AccordionTrigger>Browse topics</AccordionTrigger>
         <AccordionContent>
@@ -91,7 +91,7 @@ export function MobileToc({ items }: TocProps) {
       type="single"
       collapsible
       defaultValue="toc"
-      className="no-print my-6 max-w-3xl rounded-lg border bg-card px-4 xl:hidden"
+      className="no-print my-6 min-w-0 max-w-3xl rounded-lg border bg-card px-4 xl:hidden"
     >
       <AccordionItem value="toc">
         <AccordionTrigger className="font-semibold">Contents</AccordionTrigger>
@@ -99,7 +99,7 @@ export function MobileToc({ items }: TocProps) {
           <ol className="grid list-decimal gap-1 pl-5 text-sm">
             {items.map((h) => (
               <li key={h.slug}>
-                <a href={`#${h.slug}`} className="text-muted-foreground hover:text-foreground hover:underline">
+                <a href={`#${h.slug}`} className="break-words text-muted-foreground hover:text-foreground hover:underline">
                   {h.text}
                 </a>
               </li>

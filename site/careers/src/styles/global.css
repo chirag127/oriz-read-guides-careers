@@ -1,9 +1,12 @@
 @import '@chirag127/oriz-design/globals.css';
+@import '@chirag127/oriz-shell/shell.css';
 @plugin '@tailwindcss/typography';
-@source '../../node_modules/@chirag127/oriz-shell/src';
 
-html { font-size: 18px; scroll-padding-top: 1rem; }
-body { line-height: 1.6; }
+html { scroll-padding-top: 1rem; }
+
+[data-guide-layout] { overflow-wrap: anywhere; }
+[data-guide-layout] :where(h1, h2, h3, h4) { text-wrap: balance; scroll-margin-top: 1rem; }
+[data-guide-layout] :focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
 
 /* Glossary popovers use the native Popover API (no JavaScript). */
 [popover].term-popover { margin: auto; max-width: min(24rem, calc(100vw - 2rem)); }

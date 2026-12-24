@@ -47,7 +47,7 @@ void extractFaq;
       )
     }
 
-    <div class="blog-prose prose prose-neutral dark:prose-invert mt-8 max-w-3xl">
+    <div class="blog-prose oriz-reading prose prose-lg mt-8 max-w-3xl">
       <Content
         components={{ Callout, Chart, GlossaryTerm, Mermaid, NotAdvice, ToolLink, table: Table }}
       />
@@ -61,12 +61,12 @@ void extractFaq;
   {
     toc.length > 0 && (
       <aside class="no-print hidden xl:block">
-        <nav aria-label="On this page" class="sticky top-6 max-h-[calc(100svh-3rem)] overflow-y-auto pb-6 text-sm" data-toc>
+        <nav aria-label="On this page" class="min-w-0 pb-6 text-sm" data-toc>
           <p class="mb-3 font-semibold">On this page</p>
           <ul class="grid gap-1 border-l">
             {toc.map((h) => (
               <li>
-                <a href={`#${h.slug}`} data-toc-link class:list={['-ml-px block border-l border-transparent py-1 text-muted-foreground hover:text-foreground', h.depth === 3 ? 'pl-6' : 'pl-3']}>{h.text}</a>
+                <a href={`#${h.slug}`} data-toc-link class:list={['-ml-px block break-words border-l border-transparent py-1 text-muted-foreground hover:text-foreground', h.depth === 3 ? 'pl-6' : 'pl-3']}>{h.text}</a>
               </li>
             ))}
           </ul>

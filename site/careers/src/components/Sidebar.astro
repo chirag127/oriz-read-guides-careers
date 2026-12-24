@@ -1,5 +1,5 @@
 ---
-import { Button, buttonVariants } from '@chirag127/oriz-shell/ui/button'
+import { Button } from '@chirag127/oriz-shell/ui/button'
 import { activeSubcategories, postsIn } from '~/lib/content'
 import { href } from '~/lib/site'
 import { CATEGORIES, subcategoryTitle } from '~/lib/taxonomy'
@@ -14,7 +14,7 @@ const groups = CATEGORIES.filter((c) => postsIn(c.slug).length > 0)
 ---
 <Button type="button" id="side-open" variant="outline" className="mb-4 lg:hidden" aria-controls="side" aria-expanded="false">Topics and contents</Button>
 <div id="side-backdrop" class="fixed inset-0 z-40 hidden bg-black/50 lg:hidden" aria-hidden="true"></div>
-<aside id="side" aria-label="Careers navigation" class="fixed inset-y-0 left-0 z-50 w-72 -translate-x-full overflow-y-auto border-r bg-background p-4 transition-transform lg:static lg:z-auto lg:w-64 lg:shrink-0 lg:translate-x-0 lg:self-start lg:rounded-xl lg:border lg:bg-card">
+<aside id="side" aria-label="Careers navigation" class="fixed inset-y-0 left-0 z-50 w-72 max-w-[calc(100vw-2rem)] -translate-x-full overflow-y-auto border-r bg-background p-4 motion-safe:transition-transform lg:static lg:z-auto lg:w-64 lg:max-w-none lg:shrink-0 lg:translate-x-0 lg:self-start lg:bg-transparent lg:pl-0">
   <div class="mb-3 flex items-center justify-between lg:hidden">
     <span class="font-semibold">Menu</span>
     <Button type="button" id="side-close" variant="outline" size="sm">Close</Button>
@@ -23,7 +23,7 @@ const groups = CATEGORIES.filter((c) => postsIn(c.slug).length > 0)
     <nav aria-label="On this page" class="mb-5">
       <p class="mb-2 px-2 text-sm font-semibold text-muted-foreground">On this page</p>
       <ul class="grid gap-1">
-        {toc.map((t) => (<li><a href={`#${t.slug}`} class:list={[buttonVariants({ variant: 'ghost', size: 'sm' }), 'w-full justify-start', t.depth === 3 && 'ml-3 w-auto']}>{t.text}</a></li>))}
+        {toc.map((t) => (<li class="min-w-0"><a href={`#${t.slug}`} class:list={['block min-h-8 min-w-0 max-w-full rounded-md px-3 py-2 text-left text-sm whitespace-normal break-words hover:bg-accent hover:text-accent-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring', t.depth === 3 && 'ml-3']}>{t.text}</a></li>))}
       </ul>
     </nav>
   )}
@@ -33,9 +33,9 @@ const groups = CATEGORIES.filter((c) => postsIn(c.slug).length > 0)
       <details class="group mb-1" open={c.slug === category}>
         <summary class="cursor-pointer rounded-md px-2 py-1.5 text-sm font-medium hover:bg-muted">{c.title}</summary>
         <ul class="mb-2 ml-2 grid gap-0.5 border-l pl-2">
-          <li><a href={href(`/${c.slug}/`)} aria-current={c.slug === category && !sub ? 'page' : undefined} class:list={['block rounded-md px-2 py-1 text-sm hover:bg-muted', c.slug === category && !sub && 'bg-primary text-primary-foreground hover:bg-primary']}>All in this topic</a></li>
+          <li><a href={href(`/${c.slug}/`)} aria-current={c.slug === category && !sub ? 'page' : undefined} class:list={['block rounded-md px-2 py-1 text-sm hover:bg-muted', c.slug === category && !sub && 'bg-accent text-accent-foreground font-medium']}>All in this topic</a></li>
           {activeSubcategories(c.slug).map((s) => (
-            <li><a href={href(`/${c.slug}/${s}/`)} aria-current={s === sub && c.slug === category ? 'page' : undefined} class:list={['block rounded-md px-2 py-1 text-sm hover:bg-muted', s === sub && c.slug === category && 'bg-primary text-primary-foreground hover:bg-primary']}>{subcategoryTitle(s)}</a></li>
+            <li><a href={href(`/${c.slug}/${s}/`)} aria-current={s === sub && c.slug === category ? 'page' : undefined} class:list={['block rounded-md px-2 py-1 text-sm hover:bg-muted', s === sub && c.slug === category && 'bg-accent text-accent-foreground font-medium']}>{subcategoryTitle(s)}</a></li>
           ))}
         </ul>
       </details>
@@ -46,9 +46,43 @@ const groups = CATEGORIES.filter((c) => postsIn(c.slug).length > 0)
   (function () {
     var side = document.getElementById('side'), bd = document.getElementById('side-backdrop'), o = document.getElementById('side-open'), c = document.getElementById('side-close')
     if (!side || !o) return
-    function set(v) { side.classList.toggle('-translate-x-full', !v); bd.classList.toggle('hidden', !v); o.setAttribute('aria-expanded', String(v)) }
-    o.addEventListener('click', function () { set(true) })
+    var desktop = window.matchMedia('(min-width: 64rem)')
+    function set(v, restoreFocus = true) {
+      var open = v && !desktop.matches
+      var hidden = !desktop.matches && !open
+      if (hidden && restoreFocus && side.contains(document.activeElement)) o.focus({ preventScroll: true })
+      side.inert = hidden
+      side.classList.toggle('-translate-x-full', !open)
+      bd.classList.toggle('hidden', !open)
+      o.setAttribute('aria-expanded', String(open))
+    }
+    o.addEventListener('click', function () { set(true); c.focus() })
     c.addEventListener('click', function () { set(false) })
-    bd.addEventListener('click', function () { set(false) })
+    bd.addEventListener('click', function () { set(false, false); o.focus({ preventScroll: true }) })
+    side.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && o.getAttribute('aria-expanded') === 'true') {
+        event.preventDefault()
+        set(false)
+      }
+    })
+    side.addEventListener('click', function (event) {
+      if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || desktop.matches) return
+      var link = event.target.closest('a[href]')
+      if (!link || link.target === '_blank' || link.hasAttribute('download')) return
+      var url = new URL(link.href, location.href)
+      if (url.origin !== location.origin || url.pathname !== location.pathname || url.search !== location.search || !url.hash) return
+      var id
+      try { id = decodeURIComponent(url.hash.slice(1)) } catch { return }
+      var target = document.getElementById(id)
+      if (!target) return
+      if (!target.hasAttribute('tabindex')) {
+        target.setAttribute('tabindex', '-1')
+        target.addEventListener('blur', function () { target.removeAttribute('tabindex') }, { once: true })
+      }
+      target.focus({ preventScroll: true })
+      set(false, false)
+    })
+    desktop.addEventListener('change', function () { set(false) })
+    set(false)
   })()
 </script>

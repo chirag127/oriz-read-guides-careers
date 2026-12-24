@@ -8,15 +8,15 @@ interface Props {
 }
 const { type = 'info', title } = Astro.props;
 const styles = {
-  info: { Icon: InfoIcon, cls: 'border-sky-500/40 bg-sky-500/5' },
-  warning: { Icon: TriangleAlertIcon, cls: 'border-amber-500/50 bg-amber-500/5' },
-  tip: { Icon: LightbulbIcon, cls: 'border-emerald-500/40 bg-emerald-500/5' },
+  info: { Icon: InfoIcon },
+  warning: { Icon: TriangleAlertIcon },
+  tip: { Icon: LightbulbIcon },
 } as const;
 const style = styles[type] ?? styles.info;
 const Icon = style.Icon;
 ---
 
-<Alert role="note" className={`not-prose my-6 border-l-4 p-4 ${style.cls}`}>
+<Alert role="note" className="not-prose my-6 min-w-0 break-words border-l-4 bg-muted p-4">
   <Icon aria-hidden="true" />
   <AlertTitle className="font-semibold">{title ?? ''}</AlertTitle>
   <AlertDescription className="text-foreground [&>*:first-child]:mt-0 [&>*:last-child]:mb-0"><slot /></AlertDescription>

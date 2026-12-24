@@ -43,12 +43,12 @@ const categories = CATEGORIES.map((category) => ({ category, count: postsInCateg
     <ul class="grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr))]">
       {
         categories.map(({ category, count }) => (
-          <li>
-            <Card size="sm" className="group relative h-full hover:bg-muted">
+          <li class="min-w-0">
+            <Card size="sm" className="group relative h-full min-w-0 break-words hover:bg-muted focus-within:bg-muted">
               <CardHeader>
-                <CardTitle className="flex items-center justify-between text-lg font-semibold">
-                  <a href={withBase(categoryPath(category.slug))} class="after:absolute after:inset-0">{category.title}</a>
-                  <ArrowRightIcon className="size-4 text-muted-foreground" aria-hidden="true" />
+                <CardTitle className="flex min-w-0 items-start justify-between gap-3 text-lg font-semibold">
+                  <a href={withBase(categoryPath(category.slug))} class="min-w-0 after:absolute after:inset-0 group-hover:underline">{category.title}</a>
+                  <ArrowRightIcon className="mt-1 size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
                 </CardTitle>
                 <CardDescription>{category.description}</CardDescription>
               </CardHeader>

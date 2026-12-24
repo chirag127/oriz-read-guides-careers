@@ -19,8 +19,8 @@ const { posts } = Astro.props;
       const category = findCategory(post.category);
       const sub = findSubcategory(post.category, post.subcategory);
       return (
-        <li>
-          <Card size="sm" className="group relative h-full hover:bg-muted">
+        <li class="min-w-0">
+          <Card size="sm" className="group relative h-full min-w-0 break-words hover:bg-muted focus-within:bg-muted">
             <CardHeader>
               <CardDescription className="flex flex-wrap items-center gap-2">
                 {post.type === 'pillar' && (
@@ -30,7 +30,7 @@ const { posts } = Astro.props;
                 )}
                 <span>{category?.title}{sub ? ` · ${sub.title}` : ''}</span>
               </CardDescription>
-              <CardTitle className="text-lg font-semibold leading-snug">
+              <CardTitle className="min-w-0 text-lg font-semibold leading-snug text-balance">
                 <a href={withBase(postPath(post.slug))} class="after:absolute after:inset-0 group-hover:underline">{post.title}</a>
               </CardTitle>
             </CardHeader>

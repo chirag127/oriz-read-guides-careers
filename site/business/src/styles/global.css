@@ -1,15 +1,22 @@
 @import '@chirag127/oriz-design/globals.css';
+@import '@chirag127/oriz-shell/shell.css';
 @plugin "@tailwindcss/typography";
-@source '../../node_modules/@chirag127/oriz-shell/src';
 
 html {
-  font-size: 18px;
   scroll-behavior: smooth;
 }
-body {
-  font-family: var(--font-sans);
-  line-height: 1.6;
+
+:where(a, button, summary, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
 }
+
+@media (forced-colors: active) {
+  :where(a, button, summary, input, select, textarea, [tabindex]):focus-visible {
+    outline-color: Highlight;
+  }
+}
+
 code, kbd, samp {
   font-family: var(--font-mono);
 }
@@ -45,8 +52,11 @@ code, kbd, samp {
   --tw-prose-th-borders: var(--border);
   --tw-prose-td-borders: var(--border);
 }
-.blog-prose :where(h2, h3, h4) {
-  scroll-margin-top: 1.5rem;
+.blog-prose {
+  min-width: 0;
+}
+.blog-prose :where(img, video, svg, iframe) {
+  max-width: 100%;
 }
 .blog-prose a {
   text-decoration-line: underline;
@@ -57,6 +67,9 @@ code, kbd, samp {
   text-decoration-color: var(--foreground);
 }
 .blog-prose pre {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-wrap: normal;
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   background-color: var(--muted) !important;
