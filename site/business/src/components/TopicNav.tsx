@@ -1,6 +1,6 @@
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@chirag127/oriz-shell/ui/accordion';
-import { Button } from '@chirag127/oriz-shell/ui/button';
-import { Separator } from '@chirag127/oriz-shell/ui/separator';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@chirag127/oriz-ui/accordion';
+import { Button } from '@chirag127/oriz-ui/button';
+import { Separator } from '@chirag127/oriz-ui/separator';
 
 export interface TopicLink {
   title: string;

@@ -1,7 +1,7 @@
 ---
 import '../styles/global.css';
-import type { NavItem } from '@chirag127/oriz-shell';
-import GuideLayout from '@chirag127/oriz-shell/GuideLayout.astro';
+import type { NavItem } from '@chirag127/oriz-core';
+import GuideLayout from '@chirag127/oriz-astro/GuideLayout.astro';
 import BlogNav from '../components/BlogNav.astro';
 import { getAllPosts, postsInCategory } from '../lib/posts';
 import { BASE_PATH, categoryPath, HUB_URL, PRIVACY_URL, SITE_NAME, SITE_TAGLINE, SOURCE_URL, withBase } from '../lib/site';
@@ -57,7 +57,8 @@ const guide = {
   jsonLd={jsonLd}
   breadcrumbs={breadcrumbs}
   noindex={noindex}
-  name="Oriz Business"
+  name="Oriz"
+  footer={{ name: "Oriz Business", blurb: "Plain guides to GST, MSME rules, loans, selling online, startups and creator income in India. General information, not advice.", home: { label: 'Oriz home', href: 'https://oriz.in/' }, legal: [{ label: 'Privacy policy', href: '/legal/privacy/' }, { label: 'Terms of use', href: '/legal/terms/' }, { label: 'Cookies', href: '/legal/cookies/' }], license: 'MIT', sourceHref: 'https://github.com/chirag127', copyright: `© ${new Date().getFullYear()} Oriz by Chirag Singhal. Open source under ` }}
   section="Business"
   badge="BIZ"
   homeHref={`${BASE_PATH}/`}

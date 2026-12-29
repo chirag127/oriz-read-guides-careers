@@ -1,6 +1,6 @@
 ---
 import '~/styles/global.css'
-import GuideLayout from '@chirag127/oriz-shell/GuideLayout.astro';
+import GuideLayout from '@chirag127/oriz-astro/GuideLayout.astro';
 import { BLOG_URL, href, REPO_URL, SITE } from '~/lib/site'
 import { CATEGORIES, HUB } from '~/lib/taxonomy'
 
@@ -38,7 +38,8 @@ const guide = {
   siteName={SITE.name}
   siteUrl={SITE.url}
   jsonLd={ld}
-  name="Oriz Careers"
+  name="Oriz"
+  footer={{ name: "Oriz Careers", blurb: "Plain, sourced guides to Indian salaries, offers and workplace rights. No job listings.", home: { label: 'Oriz home', href: 'https://oriz.in/' }, legal: [{ label: 'Privacy policy', href: '/legal/privacy/' }, { label: 'Terms of use', href: '/legal/terms/' }, { label: 'Cookies', href: '/legal/cookies/' }], license: 'MIT', sourceHref: 'https://github.com/chirag127', copyright: `© ${new Date().getFullYear()} Oriz by Chirag Singhal. Open source under ` }}
   homeHref={href('/')}
   section="Careers"
   nav={nav}
