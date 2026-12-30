@@ -23,6 +23,7 @@ const nav = [
 const topics = CATEGORIES.slice(0, 4).map((c) => ({ label: c.title, href: href(`/${c.slug}/`) }))
 const more = [
   { label: 'Free tools', href: 'https://oriz.in/tools/' },
+  { label: 'Third-party software notices', href: href('/THIRD_PARTY_NOTICES.txt') },
   { label: 'Source code (MIT)', href: REPO_URL },
 ]
 const guide = {
@@ -47,7 +48,7 @@ const guide = {
   sectionTitle="Topics"
   links={topics}
   more={more}
-  credit="General information, not legal, tax or financial advice."
+  credit="General information, not legal, tax or financial advice. Checklist progress is stored in this browser across visits. Uncheck items to reset them, or clear this site's browser data to remove it."
   {...guide}
 >
   <slot />

@@ -38,6 +38,7 @@ const links: NavItem[] = categories.map((c) => ({ label: c.title, href: withBase
 const more: NavItem[] = [
   { label: 'Glossary', href: `${BASE_PATH}/glossary/` },
   { label: 'Privacy policy', href: PRIVACY_URL },
+  { label: 'Third-party software notices', href: withBase('/THIRD_PARTY_NOTICES.txt') },
   { label: 'Source code (MIT)', href: SOURCE_URL },
 ];
 void getAllPosts;
@@ -67,7 +68,7 @@ const guide = {
   sectionTitle="Categories"
   links={links}
   more={more}
-  credit="General information, not advice."
+  credit="General information, not advice. Checklist progress is stored in this browser across visits. Uncheck items to reset them, or clear this site's browser data to remove it."
   {...guide}
 >
   <div slot="sidebar" class="no-print hidden w-64 shrink-0 self-start border-r p-3 lg:block">
